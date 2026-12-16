@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>For My Dear Nadiya 🎂</title>
+<meta property="og:title" content="একটা surprise অপেক্ষা করছে 🎁">
+<meta property="og:description" content="শুধু তোমার জন্য বানানো। খুলে দেখো।">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Great+Vibes&family=Hind+Siliguri:wght@400;600&family=Tiro+Bangla&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff6fa8;--gold:#ffd27a;--cream:#fff6e9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hind Siliguri',sans-serif;color:var(--cream);background:#0d0820;text-align:center;overflow-x:hidden;line-height:1.7}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 20% 15%,#4a1b6d 0,transparent 45%),radial-gradient(circle at 85% 70%,#6d1b4a 0,transparent 45%),#0d0820}
+body.locked{overflow:hidden}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:11}
+#intro{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0d0820;padding:24px;transition:.8s}
+#intro.gone{opacity:0;visibility:hidden;transform:scale(1.2)}
+#intro p{font:1.7rem Galada,cursive}
+#open{font-size:7rem;background:none;border:0;cursor:pointer;animation:wob 1.6s infinite;filter:drop-shadow(0 0 30px var(--pink))}
+@keyframes wob{0%,60%,100%{transform:rotate(0) scale(1)}70%{transform:rotate(-12deg) scale(1.1)}80%{transform:rotate(12deg) scale(1.1)}}
+#snd{position:fixed;top:12px;right:12px;z-index:12;width:44px;height:44px;border-radius:50%;border:1px solid #fff4;background:#0008;font-size:1.2rem;cursor:pointer}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:20px}
+.hero>*:not(.balloon){position:relative;z-index:2;pointer-events:none}
+.hero>a.btn{pointer-events:auto}
+h1{font:clamp(3.2rem,15vw,7rem)/1.2 'Great Vibes',cursive;color:var(--gold);text-shadow:0 0 25px #ffb34788}
+h2{font:clamp(2.2rem,10vw,4.5rem)/1.3 'Great Vibes',cursive;background:linear-gradient(90deg,var(--pink),var(--gold),#b78bff,var(--pink));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;padding:0 10px}
+@keyframes shine{to{background-position:300%}}
+#count{margin:14px 0 22px;font-size:1.05rem}
+#count b{color:var(--gold);font-size:1.4rem}
+.btn{display:inline-block;margin:6px;padding:12px 26px;border:0;border-radius:40px;background:linear-gradient(135deg,var(--pink),#a855f7);color:#fff;font:600 1rem 'Hind Siliguri',sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 8px 24px #ff6fa855}
+.btn:active{transform:scale(.95)}
+.btn.alt{background:#ffffff18;border:1px solid #fff4;box-shadow:none}
+[hidden]{display:none!important}
+.balloon{position:absolute;top:100%;width:40px;height:50px;border:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fffa,transparent 28%),hsl(var(--h) 80% 62%);animation:rise linear infinite;cursor:pointer;z-index:1}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:45px;background:#fff6}
+.balloon.pop{animation-play-state:paused;background:none;color:var(--gold);font:1.3rem Galada,cursive;white-space:nowrap}
+.balloon.pop::after{display:none}
+@keyframes rise{to{transform:translateY(-130vh)}}
+.sec{max-width:620px;margin:0 auto;padding:70px 18px;opacity:0;transform:translateY(50px);transition:1s}
+.sec.show{opacity:1;transform:none}
+h3{font:2rem/1.5 Galada,cursive;color:var(--gold);margin-bottom:14px}
+.card{background:#ffffff0f;border:1px solid #ffffff22;border-radius:24px;padding:22px 16px}
+#cake svg{width:100%;max-width:340px;overflow:visible}
+.flame{cursor:pointer;transform-box:fill-box;transform-origin:bottom;animation:flick .25s infinite alternate;filter:drop-shadow(0 0 8px #ffb000)}
+@keyframes flick{to{transform:scale(1.15,.88) rotate(4deg)}}
+.flame.off{display:none}
+#candles,.half{transition:.8s}
+.cut #candles{opacity:0;transform:translateY(-60px);pointer-events:none}
+.face{opacity:0}
+.cut .face{opacity:1;transition:opacity .1s .7s}
+.cut .half.l{transform:translateX(-18px);transition-delay:.8s}
+.cut .half.r{transform:translateX(18px);transition-delay:.8s}
+#knife{opacity:0}
+.cut #knife{animation:slice 1.4s ease-in-out}
+@keyframes slice{0%{opacity:1;transform:translateY(0)}60%,80%{opacity:1;transform:translateY(155px)}100%{opacity:0;transform:translateY(155px)}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gift{min-height:165px;border-radius:20px;border:1px solid #ffffff22;background:#ffffff0f;color:var(--cream);font:1rem 'Hind Siliguri',sans-serif;padding:12px;cursor:pointer;transition:.3s}
+.gift i{display:block;font-style:normal;font-size:3.4rem}
+.gift b{display:block;color:var(--gold)}
+.gift.open{background:linear-gradient(160deg,#ff6fa833,#a855f733);animation:flip .7s}
+@keyframes flip{from{transform:rotateY(90deg)}}
+#env{position:relative;width:min(300px,100%);height:190px;border:0;border-radius:12px;background:#e9c9a0;cursor:pointer;perspective:600px}
+.flap{position:absolute;inset:0 0 auto;height:60%;background:#d6ac7c;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:.6s}
+#env.open .flap{transform:rotateX(180deg)}
+.seal{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#b3264f;color:#fff;font:2rem/58px 'Great Vibes',cursive}
+#paper{text-align:left;background:var(--cream);color:#3b2430;border-radius:14px;padding:28px 22px;font-size:1.08rem;box-shadow:0 20px 50px #0008;animation:up .8s}
+#paper h4{font:400 2.4rem 'Great Vibes',cursive;color:#b3264f}
+#paper p{margin-top:12px}
+#paper .sign{text-align:right;white-space:pre-line;opacity:0;transition:1s}
+#paper .sign.show{opacity:1}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+.chips span{display:inline-block;margin:5px;padding:6px 15px;border-radius:30px;background:#ffffff14;border:1px solid #ffd27a55}
+textarea{width:100%;margin:14px 0 8px;padding:14px;border-radius:14px;border:1px solid #fff4;background:#0006;color:#fff;font:1rem 'Hind Siliguri',sans-serif;resize:vertical}
+.lantern{position:fixed;left:50%;bottom:0;font-size:4rem;z-index:9;animation:fly 4s ease-in forwards;filter:drop-shadow(0 0 25px orange)}
+@keyframes fly{to{transform:translate(40px,-115vh) scale(.3);opacity:.2}}
+footer{padding:30px 16px 50px;opacity:.7;font-size:.9rem}
+
+/* ===== premium skin ===== */
+:root{--pink:#ff7aa8;--gold:#f6d38b;--gg:linear-gradient(110deg,#c9974a,#fff1c1 25%,#e7b95a 50%,#fff6d8 75%,#c9974a)}
+body{background:#0a0616}
+body::before{inset:-10%;background:radial-gradient(40% 30% at 15% 12%,#5b2a86cc,transparent),radial-gradient(45% 35% at 90% 38%,#a8285f88,transparent),radial-gradient(55% 35% at 30% 85%,#1f3b8a99,transparent),#0a0616;animation:aurora 12s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate(4%,-3%) scale(1.08)}}
+.star{position:fixed;z-index:-1;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 2.5s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.1}to{opacity:.9;transform:scale(1.6)}}
+.hero::before{content:"";position:absolute;width:min(94vw,540px);aspect-ratio:1;border-radius:50%;border:1px solid #f6d38b33;box-shadow:0 0 90px #ff5f9633,inset 0 0 90px #7c5cff44;animation:breathe 5s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.07)}}
+.hero>p:first-of-type{letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;color:var(--gold);border:1px solid #f6d38b55;border-radius:40px;padding:5px 18px;background:#ffffff0a}
+h1{font-size:clamp(3.8rem,19vw,8rem);line-height:1.15;padding:0 14px;background:var(--gg);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 18px #f6b34766);animation:shine 7s linear infinite}
+#count{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#count em{width:100%;font-style:normal;opacity:.8}
+#count span{min-width:82px;padding:8px 6px;border-radius:18px;background:#ffffff10;border:1px solid #f6d38b44;font-size:.8rem;backdrop-filter:blur(8px)}
+#count b{display:block;font:600 2.1rem/1.2 'Cormorant Garamond',serif}
+h3{font-family:'Tiro Bangla',serif;font-size:1.9rem}
+h3::after{content:"";display:block;width:150px;height:1px;margin:8px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.card,.gift{border:1px solid transparent;background:linear-gradient(160deg,#1f1339ee,#130a27ee) padding-box,linear-gradient(140deg,#f6d38bbb,#ff7aa833 45%,#7c5cff88) border-box;box-shadow:0 22px 55px #0008,inset 0 1px 0 #ffffff14}
+.gift:hover{transform:translateY(-5px)}
+.gift.open{background:linear-gradient(160deg,#4d1d52,#251047) padding-box,var(--gg) border-box}
+.btn{position:relative;overflow:hidden;background:linear-gradient(110deg,#ff5f96,#c94fd8 55%,#7c5cff);border:1px solid #ffffff44;padding:13px 30px}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,#fff6,transparent);transform:skewX(-20deg);animation:sweep 3.5s infinite}
+@keyframes sweep{55%,100%{left:130%}}
+#paper{background:repeating-linear-gradient(#0000 0 31px,#b3264f12 31px 32px),linear-gradient(#fffaf0,#fceada);outline:1px solid #d9a94e;outline-offset:-10px;padding:34px 26px;border-radius:18px}
+.chips span{background:linear-gradient(160deg,#ffffff1c,#ffffff08)}
+textarea:focus{outline:2px solid var(--gold)}
+#intro{gap:22px;background:radial-gradient(circle at 50% 55%,#3a175c,#0a0616 68%)}
+#intro small{letter-spacing:.35em;color:var(--gold)}
+#open{position:relative;width:160px;height:170px;font-size:0;filter:drop-shadow(0 0 30px #ff5f96aa)}
+#open i{position:absolute;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,transparent 42%,#f6d38b 42% 58%,transparent 58%),linear-gradient(160deg,#ff6c9f,#8e35b8)}
+#open .box{width:130px;height:98px;bottom:0;border-radius:4px 4px 14px 14px}
+#open .lid{width:150px;height:34px;bottom:96px;border-radius:9px;box-shadow:0 6px 10px #0006;transition:.6s}
+#open .lid::before{content:"🎀";position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font:normal 3rem/1 sans-serif}
+#intro.gone .lid{transform:translate(-50%,-120px) rotate(-25deg)}
+#ytbox{position:fixed;left:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:.01;pointer-events:none;z-index:13}
+#ytbox.ask{left:auto;right:10px;bottom:10px;width:200px;height:auto;opacity:1;pointer-events:auto;background:#1f1339;border:1px solid var(--gold);border-radius:12px}
+#ytbox.ask::before{content:"গান চালাতে ▶ চাপো";display:block;font-size:.85rem;padding:4px}
+#ytbox iframe{display:block}
+</style>
+</head>
+<body class="locked">
+<canvas id="fx"></canvas>
+
+<div id="intro">
+  <small>✦ 17 DECEMBER ✦</small>
+  <p>Nadiya, তোমার জন্য একটা surprise আছে…</p>
+  <button id="open" aria-label="Open surprise"><i class="box"></i><i class="lid"></i></button>
+  <span>খুলতে tap করো</span>
+</div>
+<button id="snd" aria-label="Music">🔇</button>
+<div id="ytbox"><div id="yt"></div></div>
+
+<header class="hero">
+  <p>✨ 17 December ✨</p>
+  <h1>Happy Birthday</h1>
+  <h2>My Dear Nadiya</h2>
+  <p id="count"></p>
+  <a class="btn" href="#cake">চলো শুরু করি ↓</a>
+  <p style="opacity:.6;font-size:.85rem;margin-top:10px">আকাশে tap করো, বেলুন ফাটাও 🎈</p>
+</header>
+
+<section class="sec" id="cake">
+  <h3>আগে কেক কাটা হোক 🎂</h3>
+  <div class="card">
+    <svg id="cakeSvg" viewBox="0 -30 320 310">
+      <defs>
+        <clipPath id="cl"><rect x="0" y="0" width="160" height="290"/></clipPath>
+        <clipPath id="cr"><rect x="160" y="0" width="160" height="290"/></clipPath>
+        <radialGradient id="fl" cy=".7"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ffd84d"/><stop offset="1" stop-color="#ff6a00"/></radialGradient>
+        <g id="ck">
+          <rect x="60" y="170" width="200" height="75" rx="14" fill="#e5588c"/>
+          <path d="M60 184Q60 170 74 170H246Q260 170 260 184V188q-10 22-20 0q-10 14-20 0q-10 26-20 0q-10 14-20 0q-10 22-20 0q-10 14-20 0q-10 26-20 0q-10 14-20 0q-10 22-20 0q-10 14-20 0Z" fill="#fff1e6"/>
+          <rect x="90" y="110" width="140" height="62" rx="12" fill="#8e4bc4"/>
+          <path d="M90 122Q90 110 102 110H218Q230 110 230 122V126q-10 22-20 0q-10 14-20 0q-10 26-20 0q-10 14-20 0q-10 22-20 0q-10 14-20 0q-10 22-20 0Z" fill="#ffd9e8"/>
+          <g fill="#ffd27a"><circle cx="80" cy="220" r="4"/><circle cx="102" cy="232" r="4"/><circle cx="218" cy="232" r="4"/><circle cx="240" cy="220" r="4"/><circle cx="115" cy="152" r="3"/><circle cx="160" cy="156" r="3"/><circle cx="205" cy="152" r="3"/></g>
+          <text x="160" y="231" text-anchor="middle" font-family="'Great Vibes',cursive" font-size="36" fill="#fff">Nadiya</text>
+        </g>
+      </defs>
+      <ellipse cx="160" cy="248" rx="145" ry="17" fill="#cfd3ea"/>
+      <g class="half l"><use href="#ck" clip-path="url(#cl)"/><g class="face" fill="#f2bd76"><rect x="150" y="122" width="10" height="48"/><rect x="150" y="188" width="10" height="55"/></g></g>
+      <g class="half r"><use href="#ck" clip-path="url(#cr)"/><g class="face" fill="#f2bd76"><rect x="160" y="122" width="10" height="48"/><rect x="160" y="188" width="10" height="55"/></g></g>
+      <g id="candles">
+        <g fill="#ffd27a"><rect x="112" y="83" width="6" height="28"/><rect x="134" y="83" width="6" height="28"/><rect x="157" y="83" width="6" height="28"/><rect x="180" y="83" width="6" height="28"/><rect x="202" y="83" width="6" height="28"/></g>
+        <g fill="url(#fl)"><ellipse class="flame" cx="115" cy="72" rx="6" ry="11"/><ellipse class="flame" cx="137" cy="72" rx="6" ry="11"/><ellipse class="flame" cx="160" cy="72" rx="6" ry="11"/><ellipse class="flame" cx="183" cy="72" rx="6" ry="11"/><ellipse class="flame" cx="205" cy="72" rx="6" ry="11"/></g>
+      </g>
+      <g id="knife"><path d="M155-20h11v112q-11-6-11-20Z" fill="#e8eef5"/><rect x="153" y="-62" width="15" height="44" rx="5" fill="#7a4330"/></g>
+    </svg>
+    <p id="cmsg">চোখ বন্ধ করে একটা wish করো, তারপর মোমবাতি নেভাও 🕯️</p>
+    <button class="btn" id="cbtn">💨 নিভিয়ে দাও</button>
+    <button class="btn alt" id="mic">🎤 সত্যি ফুঁ দাও</button>
+  </div>
+</section>
+
+<section class="sec">
+  <h3>তোমার উপহার 🎁</h3>
+  <p style="margin-bottom:16px">একটা একটা করে খোলো</p>
+  <div class="grid" id="gifts"></div>
+</section>
+
+<section class="sec">
+  <h3>একটা চিঠি 💌</h3>
+  <button id="env" aria-label="Open letter"><span class="flap"></span><span class="seal">N</span></button>
+  <article id="paper" hidden></article>
+</section>
+
+<section class="sec">
+  <h3>তোমার জন্য আমার wish 🌟</h3>
+  <div class="chips"><span>অফুরন্ত হাসি 😊</span><span>সুস্বাস্থ্য 🌿</span><span>সব স্বপ্ন পূরণ ✨</span><span>মনভরা শান্তি 🕊️</span><span>অনেক সাফল্য 🏆</span></div>
+  <div class="card" style="margin-top:22px">
+    <p>এবার তোমার পালা। একটা wish লিখে আকাশে উড়িয়ে দাও।</p>
+    <textarea id="wish" rows="3" placeholder="আমার wish…"></textarea>
+    <button class="btn" id="send">🏮 আকাশে পাঠাও</button>
+    <p id="wmsg"></p>
+    <a class="btn alt" id="wa" target="_blank" rel="noopener" hidden>WhatsApp-এ আমাকেও জানাও 💬</a>
+  </div>
+</section>
+
+<section class="sec">
+  <h3>শেষ একটা surprise বাকি…</h3>
+  <button class="btn" id="finale">✨ আকাশের দিকে তাকাও</button>
+</section>
+
+<footer>Made with 💛 in Narayanganj, for someone special in Sylhet</footer>
+
+<script>
+/* ====== এখানে নিজের মতো বদলাও ====== */
+const CONFIG={
+  name:"Nadiya",
+  birthday:"2026-12-17T00:00:00+06:00",
+  song:"Ddm7VUgw5Vw", // YouTube video ID
+  songStart:27,       // কত সেকেন্ড থেকে শুরু
+  whatsapp:"",// তোমার নম্বর দিলে wish সরাসরি আসবে, যেমন "8801XXXXXXXXX"
+  letter:[
+    "শুভ জন্মদিন! 🎂",
+    "তুমি সিলেটে, আমি নারায়ণগঞ্জে। মাঝখানে প্রায় দুইশো কিলোমিটার। তাই ভাবলাম শুধু একটা message না পাঠিয়ে তোমার জন্য ছোট্ট একটা জায়গাই বানিয়ে ফেলি, যেখানে কেক আছে, উপহার আছে, আর আকাশভরা আতশবাজি।",
+    "আজকের দিনটা তোমার। মন খুলে হাসো, পছন্দের খাবার খাও, আর কেউ কাজ করতে বললে বলে দিও, আজ আমার ছুটি।",
+    "জীবনের এই নতুন বছরে তোমার ইচ্ছেগুলো একটা একটা করে সত্যি হোক। যেদিন মন খারাপ থাকবে, সেদিনও যেন হাসার মতো একটা কারণ খুঁজে পাও।",
+    "তোমার মতো বন্ধু পেয়ে আমি সত্যিই খুশি। এমনই থেকো।"
+  ],
+  sign:"ভালো থেকো,\nতোমার বন্ধু, Abrar",
+  gifts:[
+    ["💐","এক তোড়া ফুল","কখনো শুকাবে না।"],
+    ["🍫","চকলেট বক্স","Calorie শূন্য, মিষ্টি পুরোটা।"],
+    ["🎟️","Treat Coupon","দেখা হলে একটা treat পাওনা। মেয়াদ: আজীবন।"],
+    ["⭐","একটা তারা","আকাশের সবচেয়ে উজ্জ্বলটা আজ তোমার নামে।"]
+  ]
+};
+
+const $=s=>document.querySelector(s), rand=(a,b)=>a+Math.random()*(b-a);
+
+/* ---------- আতশবাজি ---------- */
+const cv=$('#fx'),cx=cv.getContext('2d');
+let W,H,P=[],R=[];
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+size();addEventListener('resize',size);
+function launch(x=rand(W*.12,W*.88),y=rand(H*.1,H*.45),heart=Math.random()<.25){R.push({x,y:H,ty:y,hue:rand(0,360),heart})}
+function explode(r){
+  if(P.length>2200)return;
+  const n=W<600?60:100;
+  for(let i=0;i<n;i++){
+    const t=i/n*Math.PI*2;let vx,vy;
+    if(r.heart){vx=4*Math.sin(t)**3;vy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/4}
+    else{const s=rand(1,6);vx=Math.cos(t)*s;vy=Math.sin(t)*s}
+    P.push({x:r.x,y:r.y,vx,vy,g:r.heart?.02:.05,life:1,decay:rand(.009,.017),hue:r.heart?rand(330,355):r.hue+rand(-25,25),s:2.5});
+  }
+}
+function confetti(x,y,n=70){for(let i=0;i<n;i++)P.push({x,y,vx:rand(-6,6),vy:rand(-11,-2),g:.22,life:1,decay:rand(.008,.016),hue:rand(0,360),s:rand(3,7)})}
+function sky(text){
+  const o=document.createElement('canvas'),c=o.getContext('2d',{willReadFrequently:true});
+  const w=o.width=Math.min(W*.94,700)|0,h=o.height=w*.4|0,font="px 'Great Vibes',cursive";
+  c.font=100+font;
+  c.font=Math.min(w*.9/c.measureText(text).width*100,h*.75)+font;
+  c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText(text,w/2,h/2);
+  const d=c.getImageData(0,0,w,h).data,step=Math.max(3,w/150|0),cy=H*.11;
+  for(let y=0;y<h;y+=step)for(let x=0;x<w;x+=step)
+    if(d[(y*w+x)*4+3]>128)P.push({x:W/2,y:cy,tx:(W-w)/2+x,ty:cy-h/2+y,vx:rand(-1,1),vy:0,life:1,decay:.006,hue:Math.random()<.5?rand(35,50):rand(325,350),s:2.4});
+}
+function loop(){
+  cx.globalCompositeOperation='destination-out';
+  cx.fillStyle='rgba(0,0,0,.25)';cx.fillRect(0,0,W,H);
+  cx.globalCompositeOperation='lighter';
+  R=R.filter(r=>{
+    r.y+=(r.ty-r.y)*.05-3;
+    if(r.y<=r.ty){r.y=r.ty;explode(r);return false}
+    cx.fillStyle=`hsl(${r.hue},100%,75%)`;cx.fillRect(r.x,r.y,3,8);return true;
+  });
+  P=P.filter(p=>{
+    if(p.tx!==undefined&&p.life>.3){p.x+=(p.tx-p.x)*.08;p.y+=(p.ty-p.y)*.08}
+    else{p.vx*=.96;p.vy=p.vy*.96+(p.g||.05);p.x+=p.vx;p.y+=p.vy}
+    p.life-=p.decay;
+    if(p.life<=0)return false;
+    cx.fillStyle=`hsla(${p.hue},100%,65%,${p.life})`;cx.fillRect(p.x,p.y,p.s,p.s);return true;
+  });
+  if(!P.length&&!R.length)cx.clearRect(0,0,W,H);
+  requestAnimationFrame(loop);
+}
+loop();
+function celebrate(){
+  for(let i=0;i<14;i++)setTimeout(launch,i*280);
+  setTimeout(()=>sky(CONFIG.name),900);
+  setTimeout(()=>sky('Happy Birthday'),4000);
+}
+for(let i=0;i<5;i++)setTimeout(launch,i*250);
+setInterval(()=>{if(!document.hidden&&scrollY<innerHeight*.6)launch()},1500);
+addEventListener('click',e=>{if(!e.target.closest('button,a,textarea,article,#intro,svg'))launch(e.clientX,e.clientY)});
+
+/* ---------- সুর (কোনো audio file লাগে না) ---------- */
+let ac,master,timer,playing=false;
+const F={G:392,A:440,B:493.9,C:523.3,D:587.3,E:659.3,F:698.5,H:784};
+const TUNE="G.75 G.25 A1 G1 C1 B2 G.75 G.25 A1 G1 D1 C2 G.75 G.25 H1 E1 C1 B1 A2 F.75 F.25 E1 C1 D1 C2".split(' ');
+function song(){
+  let t=ac.currentTime+.05;
+  for(const n of TUNE){
+    const d=+n.slice(1)*.5,o=ac.createOscillator(),g=ac.createGain();
+    o.type='triangle';o.frequency.value=F[n[0]];
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+d);t+=d;
+  }
+  timer=setTimeout(song,(t-ac.currentTime+1.5)*1000);
+}
+/* YouTube গান চলে; video না চললে উপরের সুরটা backup */
+let yt,ready=false,dead=false,check;
+function synth(on){
+  clearTimeout(timer);if(master)master.disconnect();master=null;
+  if(on&&ac){master=ac.createGain();master.connect(ac.destination);song()}
+}
+function music(on){
+  const A=window.AudioContext||window.webkitAudioContext;
+  if(on&&A){ac=ac||new A();ac.resume()}
+  playing=on;$('#snd').textContent=on?'🔊':'🔇';
+  clearTimeout(check);synth(false);$('#ytbox').classList.remove('ask');
+  if(dead||!ready){if(ready)yt.pauseVideo();if(on)synth(true);return}
+  if(!on)return yt.pauseVideo();
+  yt.playVideo();
+  check=setTimeout(()=>{if(playing&&yt.getPlayerState()!==1)$('#ytbox').classList.add('ask')},3500);
+}
+window.onYouTubeIframeAPIReady=()=>{
+  yt=new YT.Player('yt',{width:200,height:200,videoId:CONFIG.song,
+    playerVars:{start:CONFIG.songStart,playsinline:1,rel:0},
+    events:{
+      onReady:()=>{ready=true;if(playing)music(true)},
+      onStateChange:e=>{
+        if(e.data===1){if(!playing)music(true);$('#ytbox').classList.remove('ask')}
+        if(e.data===0){yt.seekTo(CONFIG.songStart);yt.playVideo()}
+      },
+      onError:()=>{dead=true;music(playing)}
+    }});
+};
+$('#snd').onclick=()=>music(!playing);
+$('#open').onclick=()=>{$('#intro').classList.add('gone');document.body.classList.remove('locked');scrollTo(0,0);music(true);celebrate()};
+if(document.fonts)document.fonts.load("50px 'Great Vibes'");
+
+/* ---------- countdown ---------- */
+const target=Date.parse(CONFIG.birthday);let waiting=false;
+function tick(){
+  const d=target-Date.now(),el=$('#count');
+  if(d>0){waiting=true;el.innerHTML='<em>জন্মদিন শুরু হতে বাকি</em>'+[[d/36e5,'ঘণ্টা'],[d/6e4%60,'মিনিট'],[d/1e3%60,'সেকেন্ড']].map(([n,l])=>`<span><b>${String(n|0).padStart(2,'0')}</b>${l}</span>`).join('')}
+  else{el.textContent=d>-864e5?'আজ তোমার দিন! 🎉':'১৭ ডিসেম্বর, তোমার দিন 💛';if(waiting){waiting=false;celebrate()}}
+}
+tick();setInterval(tick,1000);
+
+/* ---------- বেলুন ---------- */
+['হাসি','সুখ','সাফল্য','শান্তি','আনন্দ','স্বপ্ন','আলো','বন্ধুত্ব'].forEach((w,i)=>{
+  const b=document.createElement('button');b.className='balloon';
+  b.style.cssText=`left:${4+i*12}%;--h:${i*47}deg;animation-duration:${rand(9,15)}s;animation-delay:-${rand(0,12)}s`;
+  b.onclick=()=>{const r=b.getBoundingClientRect();confetti(r.x+20,r.y+25,30);b.textContent=w;b.classList.add('pop');setTimeout(()=>{b.textContent='';b.classList.remove('pop')},1500)};
+  $('.hero').appendChild(b);
+});
+
+/* ---------- কেক ---------- */
+const flames=[...document.querySelectorAll('.flame')],cbtn=$('#cbtn'),cmsg=$('#cmsg'),mic=$('#mic');
+let stage=0; // 0 জ্বলছে, 1 নিভেছে, 2 কাটা
+function out(f){f.classList.add('off');if(stage===0&&flames.every(x=>x.classList.contains('off'))){stage=1;mic.hidden=true;cbtn.textContent='🔪 কেক কাটো';cmsg.textContent='Wish টা জমা হলো ✨ এবার কেক কাটো!';confetti(W/2,H/2)}}
+flames.forEach(f=>f.onclick=()=>out(f));
+cbtn.onclick=()=>{
+  if(stage===0)return flames.forEach((f,i)=>setTimeout(()=>out(f),i*150));
+  if(stage===1){stage=2;$('#cakeSvg').classList.add('cut');cbtn.textContent='🔁 আবার কাটি';cmsg.textContent='';
+    setTimeout(()=>{cmsg.textContent='Happy Birthday! প্রথম টুকরোটা তোমার 🍰';confetti(W/2,H*.6,150);launch();launch()},1100);return}
+  stage=0;$('#cakeSvg').classList.remove('cut');flames.forEach(f=>f.classList.remove('off'));mic.hidden=false;cbtn.textContent='💨 নিভিয়ে দাও';cmsg.textContent='আরেকটা wish করো 🕯️';
+};
+mic.onclick=async()=>{
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    const was=playing;music(false);mic.disabled=true;
+    const a=new (window.AudioContext||window.webkitAudioContext)(),an=a.createAnalyser();a.resume();
+    a.createMediaStreamSource(s).connect(an);
+    const d=new Uint8Array(an.fftSize),t0=Date.now();let hits=0;
+    cmsg.textContent='ফোনের mic-এ জোরে ফুঁ দাও… 🌬️';
+    (function hear(){
+      an.getByteTimeDomainData(d);
+      hits=Math.sqrt(d.reduce((m,v)=>m+((v-128)/128)**2,0)/d.length)>.15?hits+1:0;
+      if(hits<6&&stage===0&&Date.now()-t0<10000)return requestAnimationFrame(hear);
+      s.getTracks().forEach(t=>t.stop());a.close();mic.disabled=false;if(was)music(true);
+      if(hits>=6)flames.forEach(out);else if(stage===0)cmsg.textContent='শোনা গেল না, আবার চেষ্টা করো বা button চাপো';
+    })();
+  }catch(e){cmsg.textContent='Mic চালু হলো না, পাশের button টা চাপো 🙂'}
+};
+
+/* ---------- উপহার ---------- */
+CONFIG.gifts.forEach(([icon,title,text])=>{
+  const b=document.createElement('button');b.className='gift';b.innerHTML='<i>🎁</i>খুলে দেখো';
+  b.onclick=()=>{if(b.classList.contains('open'))return;b.classList.add('open');b.innerHTML=`<i>${icon}</i><b>${title}</b>${text}`;const r=b.getBoundingClientRect();confetti(r.x+r.width/2,r.y+r.height/2)};
+  $('#gifts').appendChild(b);
+});
+
+/* ---------- চিঠি ---------- */
+$('#env').onclick=()=>{
+  const env=$('#env'),paper=$('#paper');if(env.classList.contains('open'))return;
+  env.classList.add('open');
+  setTimeout(()=>{
+    env.hidden=true;paper.hidden=false;paper.innerHTML=`<h4>My Dear ${CONFIG.name},</h4>`;
+    const words=[];
+    CONFIG.letter.forEach(t=>{const p=document.createElement('p');paper.appendChild(p);t.split(' ').forEach(w=>words.push([p,w]))});
+    const sg=document.createElement('p');sg.className='sign';sg.textContent=CONFIG.sign;paper.appendChild(sg);
+    let i=0;const iv=setInterval(()=>{
+      if(i>=words.length){clearInterval(iv);sg.classList.add('show');launch(undefined,undefined,true);return}
+      const [p,w]=words[i++];p.append(w+' ');
+    },110);
+  },700);
+};
+
+/* ---------- wish ---------- */
+$('#send').onclick=()=>{
+  const v=$('#wish').value.trim();
+  if(!v){$('#wmsg').textContent='আগে একটা wish লেখো 🙂';return}
+  const l=document.createElement('div');l.className='lantern';l.textContent='🏮';document.body.appendChild(l);setTimeout(()=>l.remove(),4000);
+  $('#wmsg').textContent='তোমার wish আকাশে উড়ে গেল ✨';
+  const a=$('#wa');a.href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('আমার birthday wish: '+v)}`;a.hidden=false;
+  $('#wish').value='';
+};
+
+$('#finale').onclick=()=>{celebrate();if(!playing)music(true)};
+
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('show')),{threshold:.1});
+document.querySelectorAll('.sec').forEach(s=>io.observe(s));
+for(let i=0;i<60;i++){const s=document.createElement('i');s.className='star';s.style.cssText=`left:${rand(0,100)}%;top:${rand(0,100)}%;animation-delay:-${rand(0,3)}s`;document.body.appendChild(s)}
+</script>
+<script src="https://www.youtube.com/iframe_api" async></script>
+</body>
+</html>
