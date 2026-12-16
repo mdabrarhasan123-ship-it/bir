@@ -416,6 +416,62 @@ const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.c
 document.querySelectorAll('.sec').forEach(s=>io.observe(s));
 for(let i=0;i<60;i++){const s=document.createElement('i');s.className='star';s.style.cssText=`left:${rand(0,100)}%;top:${rand(0,100)}%;animation-delay:-${rand(0,3)}s`;document.body.appendChild(s)}
 </script>
+<style>
+#intro.wait #open{opacity:.35;pointer-events:none}
+#intro.yt #open{visibility:hidden}
+#ytbox.first{left:50%;top:calc(50% + 52px);bottom:auto;translate:-50% -50%;width:200px;height:200px;opacity:1;pointer-events:auto;border-radius:24px;box-shadow:0 0 0 2px var(--gold),0 0 45px #ff5f96}
+.hero::before{border:0;box-shadow:none;background:conic-gradient(transparent,#f6d38b,transparent 30%,#ff5f96,transparent 65%,#7c5cff,transparent);-webkit-mask:radial-gradient(closest-side,#0000 96%,#000 97%);mask:radial-gradient(closest-side,#0000 96%,#000 97%);animation:spin 8s linear infinite}
+.hero::after{content:"";position:absolute;width:min(84vw,470px);aspect-ratio:1;border-radius:50%;border:2px dotted #f6d38b44;animation:spin 40s linear infinite reverse}
+.hero>:not(.balloon){transition:opacity 1s .3s,translate 1s .3s}
+.hero.hero>h2{transition-delay:.8s}
+.hero>#count,.hero>a.btn{transition-delay:1.3s}
+.locked .hero>:not(.balloon){opacity:0;translate:0 40px}
+.crown{font-size:2.8rem;line-height:1.2;animation:float 2.5s ease-in-out infinite alternate}
+#line{min-height:1.7em;color:#ffd9e8;transition:opacity .4s}
+.hero>i.petal{position:absolute;top:-40px;z-index:1;font-style:normal;animation:fall linear forwards}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{to{transform:translateY(-10px) rotate(8deg)}}
+@keyframes fall{to{transform:translate(50px,110vh) rotate(360deg)}}
+</style>
+<script>
+{
+const intro=$('#intro'),hint=$('#intro>span'),box=$('#ytbox'),hero=$('.hero');
+const gift=()=>{intro.classList.remove('wait','yt');box.classList.remove('first');hint.textContent='খুলতে tap করো'};
+intro.classList.add('wait');hint.textContent='একটু অপেক্ষা করো…';
+const slow=setTimeout(gift,6000);
+
+window.onYouTubeIframeAPIReady=()=>{
+  yt=new YT.Player('yt',{width:200,height:200,videoId:CONFIG.song,
+    playerVars:{start:CONFIG.songStart,playsinline:1,rel:0},
+    events:{
+      onReady:()=>{
+        ready=true;clearTimeout(slow);gift();
+        if(intro.classList.contains('gone')){if(playing)music(true);return}
+        intro.classList.add('yt');box.classList.add('first');hint.textContent='▶ চাপলেই surprise খুলবে 👆';
+      },
+      onStateChange:e=>{
+        if(e.data===1){
+          box.classList.remove('first','ask');
+          if(!intro.classList.contains('gone'))$('#open').onclick();else if(!playing)music(true);
+        }
+        if(e.data===0){yt.seekTo(CONFIG.songStart);yt.playVideo()}
+      },
+      onError:()=>{dead=true;clearTimeout(slow);gift();music(playing)}
+    }});
+};
+
+$('.hero h1').insertAdjacentHTML('beforebegin','<p class="crown">👑</p>');
+const line=document.createElement('p');line.id='line';$('.hero h2').after(line);
+const say=['আজকের দিনটা শুধু তোমার ✨','তোমার হাসিটা এমনই থাকুক 😊','সব wish সত্যি হোক 🌟'];let n=0;
+const next=()=>{line.style.opacity=0;setTimeout(()=>{line.textContent=say[n++%say.length];line.style.opacity=1},400)};
+next();setInterval(next,3000);
+setInterval(()=>{
+  if(document.hidden||scrollY>innerHeight)return;
+  const s=document.createElement('i');s.className='petal';s.textContent=['🌸','💖','✨'][Math.random()*3|0];
+  s.style.left=rand(0,92)+'%';s.style.animationDuration=rand(5,9)+'s';hero.appendChild(s);setTimeout(()=>s.remove(),9000);
+},700);
+}
+</script>
 <script src="https://www.youtube.com/iframe_api" async></script>
 </body>
 </html>
