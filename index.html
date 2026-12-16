@@ -572,6 +572,47 @@ new MutationObserver((_,o)=>{
 }).observe(document.body,{attributeFilter:['class']});
 }
 </script>
+<style>
+#cake .card{background:radial-gradient(circle at 50% 30%,#5a2f12,#160b26 55%,#080512);box-shadow:0 0 60px #ffb34744;transition:box-shadow 1s}
+#cake .card.party{background:radial-gradient(circle at 50% 30%,#6d2a6e,#241046 60%,#0d0820);box-shadow:0 0 70px #ff7aa877}
+#cake svg{max-width:390px}
+#halo{animation:hal 1.2s ease-in-out infinite alternate}
+.party #halo{animation:none;opacity:0}
+#candles rect{fill:url(#stripe)}
+.smoke{fill:#eee;transform-box:fill-box;transform-origin:center;animation:smoke 2s ease-out forwards}
+#slice,#yay{opacity:0}
+.cut #slice{animation:serve .9s cubic-bezier(.2,1.5,.4,1) 1.2s both}
+.cut #yay{animation:serve .9s cubic-bezier(.2,1.5,.4,1) 1.5s both}
+@keyframes hal{from{opacity:.55}}
+@keyframes smoke{from{opacity:.7}to{opacity:0;transform:translate(10px,-55px) scale(3.5)}}
+@keyframes serve{from{opacity:0;transform:translateY(-45px)}to{opacity:1;transform:none}}
+</style>
+<script>
+{
+const svg=$('#cakeSvg'),card=$('#cake .card'),candles=$('#candles');
+svg.querySelector('defs').insertAdjacentHTML('beforeend',`<linearGradient id="shade"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset=".3" stop-color="#fff" stop-opacity=".18"/><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient><radialGradient id="hg"><stop offset="0" stop-color="#ffd070" stop-opacity=".75"/><stop offset="1" stop-color="#ffd070" stop-opacity="0"/></radialGradient><pattern id="stripe" width="6" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="4" fill="#fff"/><rect y="4" width="6" height="4" fill="#ff5f96"/></pattern>`);
+
+let d='<rect x="60" y="170" width="200" height="75" rx="14" fill="url(#shade)"/><rect x="90" y="110" width="140" height="62" rx="12" fill="url(#shade)"/>';
+for(let i=0;i<44;i++){const low=i%2,x=low?rand(70,248):rand(98,218),y=low?(i%4==1?rand(195,202):rand(234,238)):rand(134,162);
+d+=`<rect x="${x}" y="${y}" width="6" height="2.5" rx="1" fill="hsl(${rand(0,360)},90%,72%)" transform="rotate(${rand(0,180)} ${x} ${y})"/>`}
+for(let x=68;x<=253;x+=11.5)d+=`<circle cx="${x}" cy="244" r="4.5" fill="#fff3d6"/>`;
+for(let x=96;x<=225;x+=10.6)d+=`<circle cx="${x}" cy="170" r="4" fill="#ffd27a"/>`;
+for(const [x,y] of [[75,163],[245,163],[98,104],[222,104]])
+d+=`<g transform="translate(${x} ${y})"><path d="M-10-4Q0-13 10-4Q9 9 0 14Q-9 9-10-4Z" fill="#ec2454"/><path d="M-7-8L0-5L7-8L3-2H-3Z" fill="#3fae5a"/><circle cx="-3" cy="2" r="1" fill="#ffe08a"/><circle cx="4" cy="4" r="1" fill="#ffe08a"/></g>`;
+$('#ck').insertAdjacentHTML('beforeend',d);
+
+candles.insertAdjacentHTML('beforebegin','<ellipse id="halo" cx="160" cy="75" rx="110" ry="70" fill="url(#hg)"/>');
+svg.insertAdjacentHTML('beforeend',`<text id="yay" x="160" y="55" text-anchor="middle" font-family="'Great Vibes',cursive" font-size="40" fill="#ffd27a">Happy Birthday!</text><g id="slice"><ellipse cx="161" cy="267" rx="52" ry="10" fill="#fff"/><path d="M132 220L190 228V264H132Z" fill="#f2bd76"/><path d="M132 233L190 240V247L132 240Z" fill="#e5588c"/><path d="M132 249L190 255V259L132 254Z" fill="#fff1e6"/><path d="M130 220Q130 212 142 213L192 221V229Q184 240 178 229Q170 238 163 227Q154 242 147 225Q138 236 130 224Z" fill="#ff7aa8"/><circle cx="148" cy="209" r="8" fill="#ec2454"/></g>`);
+
+const fl=[...svg.querySelectorAll('.flame')];
+const watch=new MutationObserver(list=>{
+  list.forEach(m=>{const f=m.target;if(f.classList.contains('off'))candles.insertAdjacentHTML('beforeend',`<circle class="smoke" cx="${f.getAttribute('cx')}" cy="72" r="5"/>`)});
+  card.classList.toggle('party',fl.every(f=>f.classList.contains('off')));
+});
+fl.forEach(f=>watch.observe(f,{attributes:true,attributeFilter:['class']}));
+candles.addEventListener('animationend',e=>{if(e.target.classList.contains('smoke'))e.target.remove()});
+}
+</script>
 <script src="https://www.youtube.com/iframe_api" async></script>
 </body>
 </html>
