@@ -874,6 +874,64 @@ function write(){
 }
 }
 </script>
+<style>
+.ws{position:relative;height:230px;margin:20px 0 6px;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 110%,#5b2a86,#0a0616 75%);border:1px solid #f6d38b44}
+.wst{position:absolute;top:34px;width:64px;height:64px;font-size:2.6rem;line-height:1;border:0;background:none;cursor:pointer;filter:drop-shadow(0 0 14px var(--c));animation:bob 2.4s ease-in-out infinite}
+#ws1{left:12%;--c:#ffd27a}
+#ws2{right:12%;--c:#ff7aa8;animation-delay:-1.2s}
+#ws2.go{animation:shoot 1.3s ease-in forwards}
+.wsn{position:absolute;top:100px;font-size:.8rem;opacity:.75}
+#wn1{left:12%;width:64px;text-align:center}
+#wn2{right:12%;width:64px;text-align:center}
+#wsl{position:absolute;left:6%;right:6%;bottom:14px;min-height:3.2em;color:var(--gold);font-size:.98rem;transition:opacity .3s}
+#wsh{position:absolute;left:50%;top:44px;font-size:3.4rem;transform:translateX(-50%) scale(0);pointer-events:none}
+.ws.merged #wsh{animation:hpop 1s cubic-bezier(.2,1.8,.4,1) forwards}
+.ws.merged #ws1{animation:none;transform:scale(1.35)}
+@keyframes shoot{to{transform:translate(var(--dx),24px) scale(.4) rotate(-200deg);opacity:0}}
+@keyframes hpop{to{transform:translateX(-50%) scale(1)}}
+</style>
+<script>
+{
+const MINE=[
+  'তোমার সব স্বপ্ন একটা একটা করে সত্যি হোক ✨',
+  'হাসিটা কখনো যেন না হারায় 😊',
+  'সুস্থ থেকো, শান্তিতে থেকো 🌿',
+  'এই বছরটা হোক তোমার সবচেয়ে সুন্দর বছর 💛'
+];
+let k=-1;
+const G=id=>document.getElementById(id);
+const box=document.createElement('div');box.className='ws';
+box.innerHTML='<button class="wst" id="ws1" aria-label="Abrar-এর wish">⭐</button><button class="wst" id="ws2" aria-label="Nadiya-র wish">🌟</button><span class="wsn" id="wn1">Abrar</span><span class="wsn" id="wn2">Nadiya</span><div id="wsh">💖</div><p id="wsl">আমার তারাটা ট্যাপ করো, আমার wish দেখো 🌠</p>';
+document.querySelector('.chips').after(box);
+const lab=G('wsl'),s1=G('ws1'),s2=G('ws2');
+
+const say=t=>{lab.style.opacity=0;setTimeout(()=>{lab.textContent=t;lab.style.opacity=1},250)};
+s1.onclick=()=>{
+  k=(k+1)%MINE.length;say(MINE[k]);
+  const r=s1.getBoundingClientRect();confetti(r.left+32,r.top+32,25);
+};
+
+G('send').onclick=()=>{
+  const v=G('wish').value.trim();
+  if(!v){G('wmsg').textContent='আগে একটা wish লেখো 🙂';return}
+  if(s2.classList.contains('go'))return;
+  const a=s1.getBoundingClientRect(),b=s2.getBoundingClientRect();
+  s2.style.setProperty('--dx',(a.left-b.left)+'px');
+  s2.classList.add('go');
+  G('wmsg').textContent='';
+  setTimeout(()=>{
+    box.classList.add('merged');
+    const r=box.getBoundingClientRect();
+    confetti(r.left+r.width/2,r.top+70,120);
+    for(let i=0;i<4;i++)setTimeout(()=>launch(undefined,undefined,i%2==0),i*250);
+    say('দুটো wish, এক আকাশ 💫 তোমার wish টা আমার কাছে পৌঁছে গেছে');
+  },1200);
+  const w=G('wa');
+  w.href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('আমার birthday wish: '+v)}`;
+  w.hidden=false;G('wish').value='';
+};
+}
+</script>
 <script src="https://www.youtube.com/iframe_api" async></script>
 </body>
 </html>
