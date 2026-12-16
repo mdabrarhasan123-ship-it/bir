@@ -735,7 +735,7 @@ const G=CONFIG.gifts,total=G.length;
 let i=0,won=false,drawing=false,moves=0;
 const wrap=document.createElement('div');wrap.className='sc';
 wrap.innerHTML='<div class="under"></div><canvas></canvas>';
-const under=$('.under',wrap),cv2=$('canvas',wrap),c=cv2.getContext('2d',{willReadFrequently:true});
+const under=wrap.querySelector('.under'),cv2=wrap.querySelector('canvas'),c=cv2.getContext('2d',{willReadFrequently:true});
 const dots=document.createElement('div');dots.id='gdots';
 dots.innerHTML=G.map(()=>'<span></span>').join('');
 const btn=document.createElement('button');btn.className='btn';btn.hidden=true;
