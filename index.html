@@ -713,6 +713,66 @@ card.addEventListener('mousemove',trailMove);
 card.addEventListener('touchmove',trailMove,{passive:true});
 }
 </script>
+<style>
+.gift{position:relative;overflow:hidden;animation:idle 3s ease-in-out var(--d,0s) infinite}
+.gift .bx{display:block;font-style:normal;font-size:3.4rem;filter:drop-shadow(0 0 14px #ff7aa8aa)}
+.gift .hint{font-size:.85rem;opacity:.7}
+.gift.shk{animation:gshake .7s}
+.gift.open{animation:none}
+.gift .pop{display:block;font-style:normal;font-size:3.6rem;animation:gpop .8s cubic-bezier(.2,1.8,.4,1) both}
+.gift.open b,.gift.open span{animation:gfade .6s .3s both}
+.gift.open::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,#0000,#f6d38b55,#0000 30%,#ff7aa855,#0000 60%);animation:spin 6s linear infinite;z-index:-1}
+.gs{position:absolute;left:50%;top:40%;width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px 2px var(--c);animation:gspark .9s ease-out forwards;pointer-events:none}
+#gcount{margin-top:16px;color:var(--gold);font-size:.95rem}
+#gcount.done{font:1.6rem 'Great Vibes',cursive;animation:float 1.5s ease-in-out infinite alternate}
+@keyframes idle{0%,85%,100%{transform:rotate(0)}89%{transform:rotate(-4deg)}93%{transform:rotate(4deg)}97%{transform:rotate(-2deg)}}
+@keyframes gshake{10%,50%,90%{transform:translateX(-5px) rotate(-5deg)}30%,70%{transform:translateX(5px) rotate(5deg)}100%{transform:scale(1.08)}}
+@keyframes gpop{from{transform:scale(0) rotate(-60deg);opacity:0}}
+@keyframes gfade{from{opacity:0;transform:translateY(10px)}}
+@keyframes gspark{to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+</style>
+<script>
+{
+const box=$('#gifts'),total=CONFIG.gifts.length,C=['#ffd27a','#ff7aa8','#8fd3ff','#c79bff','#fff'];
+let got=0;box.innerHTML='';
+const cnt=document.createElement('p');cnt.id='gcount';cnt.textContent=`0/${total} খোলা হয়েছে`;box.after(cnt);
+
+function ring(b){
+  for(let i=0;i<16;i++){
+    const a=i/16*6.28,r=rand(50,90),s=document.createElement('i');
+    s.className='gs';
+    s.style.cssText=`--c:${C[i%5]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px`;
+    b.appendChild(s);setTimeout(()=>s.remove(),1000);
+  }
+}
+function done(){
+  cnt.className='done';cnt.textContent='সব উপহার তোমার, Nadiya 💖';
+  const r=cnt.getBoundingClientRect();
+  confetti(W/2,r.y,150);
+  for(let i=0;i<6;i++)setTimeout(()=>launch(undefined,undefined,i%2==0),i*250);
+}
+
+CONFIG.gifts.forEach(([icon,title,text],n)=>{
+  const b=document.createElement('button');b.className='gift';
+  b.style.setProperty('--d',n*.5+'s');
+  b.innerHTML='<i class="bx">🎁</i><span class="hint">খুলে দেখো</span>';
+  b.onclick=()=>{
+    if(b.classList.contains('open')||b.classList.contains('shk'))return;
+    b.classList.add('shk');
+    setTimeout(()=>{
+      b.classList.remove('shk');b.classList.add('open');
+      b.innerHTML=`<i class="pop">${icon}</i><b>${title}</b><span>${text}</span>`;
+      const r=b.getBoundingClientRect();
+      confetti(r.x+r.width/2,r.y+r.height/2,60);
+      ring(b);
+      cnt.textContent=`${++got}/${total} খোলা হয়েছে`;
+      if(got===total)setTimeout(done,600);
+    },700);
+  };
+  box.appendChild(b);
+});
+}
+</script>
 <script src="https://www.youtube.com/iframe_api" async></script>
 </body>
 </html>
