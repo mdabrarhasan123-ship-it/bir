@@ -342,7 +342,7 @@ body:not(.locked) .foil b{animation:drop 1.1s cubic-bezier(.2,1.5,.4,1) calc(var
     </svg>
     <p id="cmsg">কখনো ভেবেছিলা অনলাইনে মোমবাতি নিভানো লাগবে? 🕯️</p>
     <button class="btn" id="cbtn">💨 নিভিয়ে দাও</button>
-    <button class="btn alt" id="mic">🎤 সত্যি ফুঁ দাও</button>
+
   </div>
 </section>
 
@@ -608,7 +608,7 @@ const Music=(()=>{
 /* ============ 7. CAKE ============ */
 {
   const NS='http://www.w3.org/2000/svg',svg=$('#cakeSvg'),card=$('#cake .card'),candles=$('#candles'),ck=$('#ck');
-  const flames=$$('.flame'),cbtn=$('#cbtn'),cmsg=$('#cmsg'),mic=$('#mic');
+const flames=$$('.flame'),cbtn=$('#cbtn'),cmsg=$('#cmsg');
   let stage=0; // 0 জ্বলছে · 1 নিভেছে · 2 কাটা
 
   /* -- কেক আঁকা: ৩ tier, icing, sprinkle, pearl, cherry -- */
@@ -654,7 +654,7 @@ const Music=(()=>{
     if(stage===0&&flames.every(g=>g.classList.contains('off')))allOut();
   }
   function allOut(){
-    stage=1;mic.hidden=true;card.classList.add('party');tag.classList.add('off');
+    stage=1;card.classList.add('party');tag.classList.add('off');
     cbtn.textContent='🔪 কেক কাটো';cmsg.textContent='এবার কেকটা কাটুন ম্যাম...🪄';
     confetti(W/2,H*.5,120);rockets(4,200);
   }
@@ -667,7 +667,7 @@ const Music=(()=>{
   }
   function reset(){
     stage=0;svg.classList.remove('cut');card.classList.remove('party');tag.classList.remove('off');
-    flames.forEach(f=>f.classList.remove('off'));mic.hidden=false;
+    flames.forEach(f=>f.classList.remove('off'));
     cbtn.textContent='💨 নিভিয়ে দাও';cmsg.textContent='আরেকটা wish করো 🕯️';
   }
   flames.forEach(f=>f.onclick=()=>out(f));
@@ -676,24 +676,7 @@ const Music=(()=>{
     else if(stage===1)cut();else reset();
   };
 
-  /* -- সত্যি ফুঁ: mic দিয়ে -- */
-  mic.onclick=async()=>{
-    try{
-      const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-      const was=Music.playing;Music.set(false);mic.disabled=true;
-      const a=new(window.AudioContext||window.webkitAudioContext)(),an=a.createAnalyser();a.resume();
-      a.createMediaStreamSource(s).connect(an);
-      const buf=new Uint8Array(an.fftSize),t0=Date.now();let hits=0;
-      cmsg.textContent='ফোনের mic-এ জোরে ফুঁ দাও… 🌬️';
-      (function hear(){
-        an.getByteTimeDomainData(buf);
-        hits=Math.sqrt(buf.reduce((m,v)=>m+((v-128)/128)**2,0)/buf.length)>.15?hits+1:0;
-        if(hits<6&&stage===0&&Date.now()-t0<10000)return requestAnimationFrame(hear);
-        s.getTracks().forEach(t=>t.stop());a.close();mic.disabled=false;if(was)Music.set(true);
-        if(hits>=6)flames.forEach(out);else if(stage===0)cmsg.textContent='শোনা গেল না, আবার চেষ্টা করো বা button চাপো';
-      })();
-    }catch(e){cmsg.textContent='Mic চালু হলো না, পাশের button টা চাপো 🙂'}
-  };
+
 
   /* -- আঙুল/mouse টানলে sparkle trail -- */
   let last=0;
