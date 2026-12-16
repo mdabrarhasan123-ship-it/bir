@@ -777,7 +777,7 @@ const Music=(()=>{
       line.style.opacity=0;setTimeout(()=>{line.textContent=CONFIG.chipLines[n]||'';line.style.opacity=1},200);
       hint.textContent=got<chips.length?`${got}/${chips.length} wish জ্বলেছে`:'';
       if(got===chips.length)setTimeout(()=>{
-        line.classList.add('done');line.textContent='সবগুলো wish তোমার হলো 💖';
+        line.classList.add('done');line.textContent='সবগুলো যেন বাস্তবে হয় এই দুয়াই রইল💖';
         confetti(W/2,H*.5,120);rockets(5,250,true);
       },900);
     };
