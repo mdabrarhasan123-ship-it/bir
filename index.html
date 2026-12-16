@@ -197,10 +197,15 @@ textarea:focus{outline:2px solid var(--gold)}
   </div>
 </section>
 
-<section class="sec">
+<section class="sec show">
   <h3>তোমার উপহার 🎁</h3>
   <p style="margin-bottom:16px">একটা একটা করে খোলো</p>
-  <div class="grid" id="gifts"></div>
+  <div id="gifts" hidden></div>
+  <div class="sc"><div class="under" id="gunder">⏳ লোড হচ্ছে…</div><canvas id="gcv"></canvas></div>
+  <div id="gdots"></div>
+  <p id="ghint" style="margin-top:10px;opacity:.7;font-size:.9rem"></p>
+  <button class="btn" id="gnext" hidden>পরের উপহার →</button>
+  <p id="gfin"></p>
 </section>
 
 <section class="sec">
@@ -731,28 +736,19 @@ card.addEventListener('touchmove',trailMove,{passive:true});
 </style>
 <script>
 {
-const sec=$('#gifts').closest('.sec');
-sec.classList.add('show');
-try{
+const g=id=>document.getElementById(id);
 const G=CONFIG.gifts,total=G.length;
+const under=g('gunder'),cv2=g('gcv'),dots=g('gdots'),hint=g('ghint'),btn=g('gnext'),fin=g('gfin');
+const wrap=cv2.parentElement,c=cv2.getContext('2d',{willReadFrequently:true});
 let i=0,won=false,drawing=false,moves=0;
-const wrap=document.createElement('div');wrap.className='sc';
-wrap.innerHTML='<div class="under"></div><canvas></canvas>';
-const under=wrap.querySelector('.under'),cv2=wrap.querySelector('canvas'),c=cv2.getContext('2d',{willReadFrequently:true});
-const dots=document.createElement('div');dots.id='gdots';
 dots.innerHTML=G.map(()=>'<span></span>').join('');
-const btn=document.createElement('button');btn.className='btn';btn.hidden=true;
-const hint=document.createElement('p');hint.style.cssText='margin-top:10px;opacity:.7;font-size:.9rem';
-const fin=document.createElement('p');fin.id='gfin';
-const holder=$('#gifts');
-holder.before(wrap);holder.before(dots);holder.before(hint);holder.before(btn);holder.before(fin);
 
 function paint(){
   const w=cv2.width=wrap.clientWidth||310,h=cv2.height=wrap.clientHeight||220;
   c.globalCompositeOperation='source-over';
-  const g=c.createLinearGradient(0,0,w,h);
-  g.addColorStop(0,'#c9ced8');g.addColorStop(.35,'#f4f6fa');g.addColorStop(.6,'#aeb4c2');g.addColorStop(1,'#e3e6ee');
-  c.fillStyle=g;c.fillRect(0,0,w,h);
+  const gr=c.createLinearGradient(0,0,w,h);
+  gr.addColorStop(0,'#c9ced8');gr.addColorStop(.35,'#f4f6fa');gr.addColorStop(.6,'#aeb4c2');gr.addColorStop(1,'#e3e6ee');
+  c.fillStyle=gr;c.fillRect(0,0,w,h);
   c.fillStyle='#ffffff55';
   for(let k=0;k<70;k++)c.fillRect(rand(0,w),rand(0,h),rand(1,3),rand(1,3));
   c.fillStyle='#5b4a72';c.font="600 18px 'Hind Siliguri',sans-serif";c.textAlign='center';c.textBaseline='middle';
@@ -763,7 +759,8 @@ function load(){
   const [icon,title,text]=G[i];
   under.innerHTML=`<i>${icon}</i><b>${title}</b><span>${text}</span>`;
   wrap.classList.remove('won');cv2.classList.remove('gone');
-  won=false;moves=0;btn.hidden=true;hint.textContent=`উপহার ${i+1}/${total}: আঙুল দিয়ে ঘষো`;
+  won=false;moves=0;btn.hidden=true;
+  hint.textContent=`উপহার ${i+1}/${total}: আঙুল দিয়ে ঘষো`;
   [...dots.children].forEach((d,k)=>d.className=k<i?'ok':k===i?'cur':'');
   paint();
 }
@@ -784,9 +781,8 @@ function reveal(){
   cv2.classList.add('gone');wrap.classList.add('won');
   const r=wrap.getBoundingClientRect();
   confetti(r.left+r.width/2,r.top+r.height/2,90);
-  dots.children[i].className='ok';
-  hint.textContent='';
-  if(i<total-1){btn.textContent='পরের উপহার →';btn.hidden=false}
+  dots.children[i].className='ok';hint.textContent='';
+  if(i<total-1)btn.hidden=false;
   else setTimeout(()=>{
     fin.textContent='এই উপহারগুলো তো ছোট জিনিস, আসল উপহার হলো তোমার মতো একটা বন্ধু পাওয়া 💛';
     confetti(W/2,r.top,150);
@@ -799,13 +795,7 @@ cv2.addEventListener('pointerup',()=>drawing=false);
 cv2.addEventListener('pointercancel',()=>drawing=false);
 btn.onclick=()=>{i++;load()};
 addEventListener('resize',()=>{if(!won)paint()});
-load();
-}catch(err){
-  const m=document.createElement('p');
-  m.style.cssText='color:#ff8a8a;font-size:.85rem;padding:12px;word-break:break-word';
-  m.textContent='Gift error: '+err.message;
-  $('#gifts').before(m);
-}
+try{load()}catch(err){under.textContent='Error: '+err.message}
 }
 </script>
 <script src="https://www.youtube.com/iframe_api" async></script>
