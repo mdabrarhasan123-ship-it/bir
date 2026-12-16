@@ -798,6 +798,82 @@ addEventListener('resize',()=>{if(!won)paint()});
 try{load()}catch(err){under.textContent='Error: '+err.message}
 }
 </script>
+<style>
+#env{overflow:visible;background:linear-gradient(160deg,#f0d3a8,#d9b585);box-shadow:0 18px 40px #000a;animation:bob 2.4s ease-in-out infinite;transition:opacity .6s,transform .6s}
+#env.open{animation:none}
+#env.bye{opacity:0;transform:scale(.8) translateY(30px)}
+#env .flap{z-index:3;background:linear-gradient(#e2bd8c,#cfa273)}
+#env.open .flap{z-index:0}
+#env .fr{position:absolute;inset:0;z-index:2;border-radius:12px;background:#e8c898;clip-path:polygon(0 100%,100% 100%,100% 0,50% 58%,0 0)}
+#env .pk{position:absolute;left:14px;right:14px;top:12px;height:82%;z-index:1;border-radius:6px;background:linear-gradient(#fffaf0,#fceada);padding:16px 18px;transition:transform .9s cubic-bezier(.3,1.3,.5,1)}
+#env .pk i{display:block;height:3px;margin-bottom:10px;border-radius:3px;background:#b3264f33}
+#env.out .pk{transform:translateY(-125px)}
+#env .seal{z-index:4;box-shadow:0 4px 10px #0008,inset 0 0 0 4px #ffffff22;animation:beat 1.4s ease-in-out infinite}
+#env.open .seal{animation:crack .6s forwards}
+.eh{margin-top:16px;color:var(--gold);font-size:.95rem;animation:bob 2s ease-in-out infinite}
+#paper{font-family:'Tiro Bangla',serif;rotate:-.8deg}
+#paper h4{line-height:64px}
+#paper p{line-height:32px;margin:0}
+#paper p+p{margin-top:32px}
+#paper .sign{margin-top:32px}
+#paper:not(.fin){cursor:pointer}
+.cur{display:inline-block;width:2px;height:1.1em;margin-left:1px;vertical-align:text-bottom;background:#b3264f;animation:blinkc .7s steps(1) infinite}
+@keyframes blinkc{50%{opacity:0}}
+@keyframes beat{0%,100%{transform:translate(-50%,-50%) scale(1)}15%{transform:translate(-50%,-50%) scale(1.14)}30%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes crack{30%{transform:translate(-50%,-50%) scale(1.3) rotate(-10deg)}100%{transform:translate(-50%,-30%) scale(.2) rotate(50deg);opacity:0}}
+</style>
+<script>
+{
+const env=$('#env'),paper=$('#paper');
+env.insertAdjacentHTML('afterbegin','<span class="pk"><i></i><i></i><i style="width:60%"></i></span>');
+env.insertAdjacentHTML('beforeend','<span class="fr"></span>');
+env.insertAdjacentHTML('afterend','<p class="eh">ট্যাপ করে চিঠিটা খোলো 💌</p>');
+const eh=$('.eh');
+let busy=false;
+
+env.onclick=()=>{
+  if(busy)return;busy=true;
+  env.classList.add('open');eh.hidden=true;
+  const r=env.getBoundingClientRect();
+  confetti(r.left+r.width/2,r.top+70,50);
+  setTimeout(()=>env.classList.add('out'),500);
+  setTimeout(()=>env.classList.add('bye'),1700);
+  setTimeout(()=>{env.hidden=true;write()},2300);
+};
+
+function write(){
+  paper.hidden=false;paper.classList.remove('fin');
+  paper.innerHTML=`<h4>My Dear ${CONFIG.name},</h4>`;
+  const words=[];
+  CONFIG.letter.forEach(t=>{const p=document.createElement('p');paper.appendChild(p);t.split(' ').forEach(w=>words.push([p,w]))});
+  const sg=document.createElement('p');sg.className='sign';sg.textContent=CONFIG.sign;paper.appendChild(sg);
+  const cur=document.createElement('span');cur.className='cur';
+  let i=0,done=false;
+
+  const hv=setInterval(()=>{
+    if(done)return clearInterval(hv);
+    const r=paper.getBoundingClientRect(),h=document.createElement('i');
+    h.className='floater';h.textContent=['💖','💗','✨','🌸'][Math.random()*4|0];
+    h.style.cssText=`left:${r.left+rand(20,r.width-20)}px;top:${Math.min(r.bottom,innerHeight)-40}px;--dx:${rand(-50,50)}px;--r:${rand(-30,30)}deg;animation-duration:3s;font-style:normal`;
+    document.body.appendChild(h);setTimeout(()=>h.remove(),3200);
+  },700);
+
+  function finish(){
+    if(done)return;done=true;clearInterval(iv);
+    while(i<words.length){const [p,w]=words[i++];p.append(w+' ')}
+    cur.remove();paper.classList.add('fin');sg.classList.add('show');
+    launch(undefined,undefined,true);launch();
+    confetti(W/2,H*.6,80);
+  }
+  const iv=setInterval(()=>{
+    if(i>=words.length)return finish();
+    const [p,w]=words[i++];p.append(w+' ');p.append(cur);
+    if(i%10===0)cur.scrollIntoView({block:'nearest',behavior:'smooth'});
+  },90);
+  paper.onclick=finish;
+}
+}
+</script>
 <script src="https://www.youtube.com/iframe_api" async></script>
 </body>
 </html>
