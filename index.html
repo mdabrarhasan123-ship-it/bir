@@ -390,7 +390,7 @@ const CONFIG={
     ["🎟️","Treat Coupon","দেখা হলে একটা treat পাওনা। মেয়াদ কিন্তু আজীবন।"],
     ["⭐","একটা তারা","আকাশের সবচেয়ে উজ্জ্বলটা।"]
   ],
-  myWishes:["তোমার দেখা সব স্বপ্নগুলো সত্যি হয়ে যাক","মুখের হাসিটা থাকুক চির অমলিন","সুস্থ থেকো, শান্তিতে থেকো 🌿","এই বছরটা হোক তোমার সবচেয়ে সুন্দর বছর"],
+  myWishes:["বাহিরে যাওয়ার স্বপ্নটা যেন সত্যিই হয়","মুখের হাসিটা থাকুক চির অমলিন","সুস্থ থেকো, শান্তিতে থেকো 🌿","এই বছরটা হোক সুন্দরতম বছর"],
   chipLines:["হাসির খেয়াল রেখো","নিজের যত্ন নিও","স্বপ্ন দেখো","মনটা থাকুক শান্ত স্নিগ্ধ","সফল হও"]
 };
 
@@ -620,14 +620,14 @@ const Music=(()=>{
   }
   function allOut(){
     stage=1;mic.hidden=true;card.classList.add('party');tag.classList.add('off');
-    cbtn.textContent='🔪 কেক কাটো';cmsg.textContent='Wish টা জমা হলো ✨ এবার কেক কাটো!';
+    cbtn.textContent='🔪 কেক কাটো';cmsg.textContent='এবার কেকটা কাটুন ম্যাম...🪄';
     confetti(W/2,H*.5,120);rockets(4,200);
   }
   function cut(){
     stage=2;svg.classList.add('cut');cbtn.textContent='🔁 আবার কাটি';cmsg.textContent='';
     setTimeout(()=>{card.classList.add('shake');setTimeout(()=>card.classList.remove('shake'),500)},700);
     setTimeout(()=>{temp(add(document.body,'div','flashgold'),1000);rainGold();hearts()},1000);
-    setTimeout(()=>{cmsg.textContent='Happy Birthday! প্রথম টুকরোটা তোমার 🍰';confetti(W/2,H*.6,150);launch();launch()},1100);
+    setTimeout(()=>{cmsg.textContent='Happy Birthday! প্রথম টুকরোটা কিন্তু আমারই🍰';confetti(W/2,H*.6,150);launch();launch()},1100);
     setTimeout(()=>{rockets(5);sky(CONFIG.name)},1800);
   }
   function reset(){
