@@ -932,6 +932,48 @@ G('send').onclick=()=>{
 };
 }
 </script>
+<style>
+.chips span{cursor:pointer;user-select:none;transition:background .4s,border-color .4s,box-shadow .4s,color .4s;animation:bob 3s ease-in-out var(--d,0s) infinite}
+.chips span.lit{animation:none;transform:scale(1.08);background:linear-gradient(160deg,#4d1d52,#251047);border-color:var(--gold);box-shadow:0 0 18px #f6d38b88;color:var(--gold)}
+#wch{margin-top:12px;font-size:.85rem;opacity:.7}
+#wcl{min-height:3.2em;margin-top:10px;padding:0 10px;color:#ffd9e8;transition:opacity .3s}
+#wcl.done{font:1.4rem/1.5 'Tiro Bangla',serif;color:var(--gold)}
+</style>
+<script>
+{
+const chips=[...document.querySelectorAll('.chips span')];
+const LINES=[
+  'তোমার হাসিটা যেন কখনো ম্লান না হয় 😊',
+  'শরীরটা ভালো রেখো, সবার আগে নিজের খেয়াল রেখো 🌿',
+  'যা যা স্বপ্ন দেখো, সব একদিন সত্যি হবে ✨',
+  'মনটা সবসময় শান্ত আর হালকা থাকুক 🕊️',
+  'যে কাজেই হাত দেবে, সফলতা তোমার পিছনেই আসবে 🏆'
+];
+const hint=document.createElement('p');hint.id='wch';hint.textContent='প্রতিটা wish-এ ট্যাপ করো ✨';
+const line=document.createElement('p');line.id='wcl';
+const first=document.querySelector('.chips');
+first.after(hint);hint.after(line);
+let got=0;
+chips.forEach((c,n)=>{
+  c.style.setProperty('--d',(-n*.6)+'s');
+  c.onclick=()=>{
+    if(c.classList.contains('lit'))return;
+    c.classList.add('lit');got++;
+    const r=c.getBoundingClientRect();
+    confetti(r.left+r.width/2,r.top+r.height/2,40);
+    line.style.opacity=0;
+    setTimeout(()=>{line.textContent=LINES[n]||'';line.style.opacity=1},200);
+    hint.textContent=got<chips.length?`${got}/${chips.length} wish জ্বলেছে`:'';
+    if(got===chips.length)setTimeout(()=>{
+      line.classList.add('done');
+      line.textContent='সবগুলো wish তোমার হলো 💖';
+      confetti(W/2,H*.5,120);
+      for(let i=0;i<5;i++)setTimeout(()=>launch(undefined,undefined,i%2==0),i*250);
+    },900);
+  };
+});
+}
+</script>
 <script src="https://www.youtube.com/iframe_api" async></script>
 </body>
 </html>
