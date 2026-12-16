@@ -124,9 +124,34 @@ textarea:focus{outline:2px solid var(--gold)}
 
 <div id="intro">
   <small>✦ 17 DECEMBER ✦</small>
-  <p>Nadiya, তোমার জন্য একটা surprise আছে…</p>
-  <button id="open" aria-label="Open surprise"><i class="box"></i><i class="lid"></i></button>
-  <span>খুলতে tap করো</span>
+  <p><b class="nm">Nadiya</b>তোমার জন্য একটা surprise আছে…</p>
+  <div class="say">Psst… এদিকে তাকাও 👀</div>
+  <button id="open" aria-label="Open surprise">
+    <svg viewBox="0 0 240 260">
+      <g class="bunny">
+        <g fill="#fff6f2"><ellipse cx="90" cy="50" rx="18" ry="46"/><ellipse class="ear" cx="150" cy="50" rx="18" ry="46"/></g>
+        <g fill="#ffb3cc"><ellipse cx="90" cy="52" rx="8" ry="32"/><ellipse class="ear" cx="150" cy="52" rx="8" ry="32"/></g>
+        <ellipse class="wave" cx="190" cy="130" rx="14" ry="25" fill="#fff6f2"/>
+        <ellipse cx="120" cy="120" rx="66" ry="56" fill="#fff6f2"/>
+        <path d="M120 22L99 72q21 9 42 0Z" fill="#7c5cff"/><circle cx="120" cy="22" r="9" fill="#f6d38b"/>
+        <g fill="#f6d38b"><circle cx="115" cy="52" r="3"/><circle cx="127" cy="63" r="3"/></g>
+        <g class="eye"><ellipse cx="96" cy="112" rx="10" ry="13" fill="#2b1638"/><circle cx="99" cy="107" r="4" fill="#fff"/></g>
+        <g class="eye"><ellipse cx="144" cy="112" rx="10" ry="13" fill="#2b1638"/><circle cx="147" cy="107" r="4" fill="#fff"/></g>
+        <g fill="#ff8fb3" opacity=".65"><ellipse cx="76" cy="134" rx="13" ry="8"/><ellipse cx="164" cy="134" rx="13" ry="8"/></g>
+        <ellipse cx="120" cy="129" rx="6" ry="4" fill="#ff6f9f"/>
+        <path d="M107 137q6 9 13 0q7 9 13 0" fill="none" stroke="#2b1638" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <rect x="55" y="176" width="130" height="78" rx="12" fill="#c944a8"/>
+      <rect x="111" y="176" width="18" height="78" fill="#f6d38b"/>
+      <g class="glid">
+        <rect x="45" y="157" width="150" height="28" rx="9" fill="#ff6c9f"/>
+        <rect x="111" y="157" width="18" height="28" fill="#f6d38b"/>
+        <g fill="none" stroke="#f6d38b" stroke-width="7"><ellipse cx="103" cy="152" rx="15" ry="8" transform="rotate(20 103 152)"/><ellipse cx="137" cy="152" rx="15" ry="8" transform="rotate(-20 137 152)"/></g>
+      </g>
+      <g fill="#fff6f2" stroke="#ffd0dd" stroke-width="2"><ellipse cx="68" cy="162" rx="16" ry="12"/><ellipse cx="172" cy="162" rx="16" ry="12"/></g>
+    </svg>
+  </button>
+  <span>👆 Gift-এ tap করো</span>
 </div>
 <button id="snd" aria-label="Music">🔇</button>
 <div id="ytbox"><div id="yt"></div></div>
@@ -418,8 +443,28 @@ for(let i=0;i<60;i++){const s=document.createElement('i');s.className='star';s.s
 </script>
 <style>
 #intro.wait #open{opacity:.35;pointer-events:none}
-#intro.yt #open{visibility:hidden}
-#ytbox.first{left:50%;top:calc(50% + 52px);bottom:auto;translate:-50% -50%;width:200px;height:200px;opacity:1;pointer-events:auto;border-radius:24px;box-shadow:0 0 0 2px var(--gold),0 0 45px #ff5f96}
+#ytbox.first{opacity:.01;pointer-events:auto}
+#ytbox.first iframe{width:100%;height:calc(100% + 170px);margin-top:-85px}
+#intro{overflow:hidden;gap:12px}
+#intro>*:not(.fl){position:relative;z-index:1}
+#intro p{font-size:1.25rem}
+.nm{display:block;font:400 4.8rem/1.2 'Great Vibes',cursive;padding:0 12px;background:var(--gg);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.say{background:#fff6ee;color:#4a1c4f;border-radius:20px;padding:7px 18px;font-weight:600;animation:bob 2s ease-in-out infinite}
+.say::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff6ee}
+#open{width:230px;height:250px;animation:bob 2.4s ease-in-out infinite}
+#open svg{width:100%;height:100%;overflow:visible}
+.eye,.ear,.wave,.glid,.bunny{transform-box:fill-box;transform-origin:center bottom;transition:transform .6s}
+.eye{transform-origin:center;animation:blink 3.5s infinite}
+.ear{animation:ear 3s infinite}
+.wave{animation:wave .8s ease-in-out infinite alternate}
+#intro.gone .glid{transform:translate(20px,-190px) rotate(30deg)}
+#intro.gone .bunny{transform:translateY(-35px)}
+.fl{position:absolute;bottom:-40px;font-style:normal;opacity:.55;pointer-events:none;animation:up2 linear infinite}
+@keyframes bob{50%{transform:translateY(-9px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes ear{0%,75%,100%{transform:rotate(0)}85%{transform:rotate(14deg)}}
+@keyframes wave{from{transform:rotate(5deg)}to{transform:rotate(45deg)}}
+@keyframes up2{to{transform:translateY(-110vh) rotate(40deg)}}
 .hero::before{border:0;box-shadow:none;background:conic-gradient(transparent,#f6d38b,transparent 30%,#ff5f96,transparent 65%,#7c5cff,transparent);-webkit-mask:radial-gradient(closest-side,#0000 96%,#000 97%);mask:radial-gradient(closest-side,#0000 96%,#000 97%);animation:spin 8s linear infinite}
 .hero::after{content:"";position:absolute;width:min(84vw,470px);aspect-ratio:1;border-radius:50%;border:2px dotted #f6d38b44;animation:spin 40s linear infinite reverse}
 .hero>:not(.balloon){transition:opacity 1s .3s,translate 1s .3s}
@@ -436,7 +481,16 @@ for(let i=0;i<60;i++){const s=document.createElement('i');s.className='star';s.s
 <script>
 {
 const intro=$('#intro'),hint=$('#intro>span'),box=$('#ytbox'),hero=$('.hero');
-const gift=()=>{intro.classList.remove('wait','yt');box.classList.remove('first');hint.textContent='খুলতে tap করো'};
+const hide=()=>{box.classList.remove('first','ask');box.style.cssText=''};
+const gift=()=>{intro.classList.remove('wait','yt');hide();hint.textContent='👆 Gift-এ tap করো'};
+/* স্বচ্ছ player-টা gift-এর ঠিক ওপরে রাখা */
+const place=()=>{if(!box.classList.contains('first'))return;const r=$('#open').getBoundingClientRect();box.style.cssText=`left:${r.x}px;top:${r.y}px;width:${r.width}px;height:${r.height}px`};
+setInterval(place,300);
+/* গানের আগে ad এলেও page যেন আটকে না থাকে */
+addEventListener('blur',()=>setTimeout(()=>{if(box.classList.contains('first')&&document.activeElement.tagName==='IFRAME'){hide();$('#open').onclick()}},1500));
+for(let i=0;i<14;i++){const h=document.createElement('i');h.className='fl';h.textContent=['💖','✨','🎈','🌸'][i%4];h.style.cssText=`left:${rand(2,92)}%;animation-duration:${rand(6,11)}s;animation-delay:-${rand(0,10)}s`;intro.appendChild(h)}
+const talk=['Psst… এদিকে তাকাও 👀','আজ কিন্তু special দিন 🎂','তোমার gift আমার কাছে 🤭'];let k=0;
+setInterval(()=>$('.say').textContent=talk[++k%3],2600);
 intro.classList.add('wait');hint.textContent='একটু অপেক্ষা করো…';
 const slow=setTimeout(gift,6000);
 
@@ -447,11 +501,11 @@ window.onYouTubeIframeAPIReady=()=>{
       onReady:()=>{
         ready=true;clearTimeout(slow);gift();
         if(intro.classList.contains('gone')){if(playing)music(true);return}
-        intro.classList.add('yt');box.classList.add('first');hint.textContent='▶ চাপলেই surprise খুলবে 👆';
+        intro.classList.add('yt');box.classList.add('first');place();
       },
       onStateChange:e=>{
-        if(e.data===1){
-          box.classList.remove('first','ask');
+        if(e.data===1||(e.data===3&&box.classList.contains('first'))){
+          hide();
           if(!intro.classList.contains('gone'))$('#open').onclick();else if(!playing)music(true);
         }
         if(e.data===0){yt.seekTo(CONFIG.songStart);yt.playVideo()}
