@@ -156,6 +156,36 @@ body:not(.locked) .foil b{animation:drop 1.1s cubic-bezier(.2,1.5,.4,1) calc(var
 #paper p+p{margin-top:32px}
 #paper .sign{text-align:right;white-space:pre-line;opacity:0;transition:1s}
 #paper .sign.show{opacity:1}
+#catSurprise {
+  margin: 35px auto 0;
+  text-align: center;
+  animation: catAppear 1.2s ease both;
+}
+
+#catSurprise img {
+  width: min(220px, 75%);
+  height: auto;
+  display: block;
+  margin: auto;
+  filter: drop-shadow(0 10px 20px #ff7aa855);
+  animation: catFloat 3s ease-in-out infinite;
+}
+
+#catSurprise p {
+  margin-top: 12px;
+  color: var(--gold);
+  font: 1.5rem 'Great Vibes', cursive;
+}
+
+@keyframes catFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes catAppear {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .cur{display:inline-block;width:2px;height:1.1em;margin-left:1px;vertical-align:text-bottom;background:#b3264f;animation:blinkc .7s steps(1) infinite}
 
 /* ============ 7. WISHES ============ */
@@ -336,6 +366,11 @@ body:not(.locked) .foil b{animation:drop 1.1s cubic-bezier(.2,1.5,.4,1) calc(var
   </button>
   <p class="eh">ট্যাপ করে চিঠিটা খোলো 🫶🏻</p>
   <article id="paper" hidden></article>
+
+<div id="catSurprise" hidden>
+  <img src="cat.png" alt="Birthday Cat">
+  <p>And one last thing... Happy Birthday! 🎂</p>
+</div>
 </section>
 
 <!-- ============ WISHES ============ -->
@@ -753,7 +788,17 @@ const Music=(()=>{
       if(done)return;done=true;clearInterval(iv);
       while(i<words.length){const [p,w]=words[i++];p.append(w+' ')}
       cur.remove();paper.classList.add('fin');sg.classList.add('show');
-      launch(undefined,undefined,true);launch();confetti(W/2,H*.6,80);
+      launch(undefined,undefined,true);
+launch();
+confetti(W/2,H*.6,80);
+
+$('#catSurprise').hidden = false;
+setTimeout(() => {
+  $('#catSurprise').scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+}, 500);
     }
     const iv=setInterval(()=>{
       if(i>=words.length)return finish();
