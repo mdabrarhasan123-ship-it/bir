@@ -731,6 +731,9 @@ card.addEventListener('touchmove',trailMove,{passive:true});
 </style>
 <script>
 {
+const sec=$('#gifts').closest('.sec');
+sec.classList.add('show');
+try{
 const G=CONFIG.gifts,total=G.length;
 let i=0,won=false,drawing=false,moves=0;
 const wrap=document.createElement('div');wrap.className='sc';
@@ -741,19 +744,20 @@ dots.innerHTML=G.map(()=>'<span></span>').join('');
 const btn=document.createElement('button');btn.className='btn';btn.hidden=true;
 const hint=document.createElement('p');hint.style.cssText='margin-top:10px;opacity:.7;font-size:.9rem';
 const fin=document.createElement('p');fin.id='gfin';
-$('#gifts').before(wrap);wrap.after(dots);dots.after(hint);hint.after(btn);btn.after(fin);
+const holder=$('#gifts');
+holder.before(wrap);holder.before(dots);holder.before(hint);holder.before(btn);holder.before(fin);
 
 function paint(){
-  const w=cv2.width=wrap.clientWidth,h=cv2.height=wrap.clientHeight;
+  const w=cv2.width=wrap.clientWidth||310,h=cv2.height=wrap.clientHeight||220;
   c.globalCompositeOperation='source-over';
   const g=c.createLinearGradient(0,0,w,h);
   g.addColorStop(0,'#c9ced8');g.addColorStop(.35,'#f4f6fa');g.addColorStop(.6,'#aeb4c2');g.addColorStop(1,'#e3e6ee');
   c.fillStyle=g;c.fillRect(0,0,w,h);
   c.fillStyle='#ffffff55';
   for(let k=0;k<70;k++)c.fillRect(rand(0,w),rand(0,h),rand(1,3),rand(1,3));
-  c.fillStyle='#5b4a72';c.font="600 1.15rem 'Hind Siliguri',sans-serif";c.textAlign='center';c.textBaseline='middle';
+  c.fillStyle='#5b4a72';c.font="600 18px 'Hind Siliguri',sans-serif";c.textAlign='center';c.textBaseline='middle';
   c.fillText('✨ ঘষে দেখো ✨',w/2,h/2-12);
-  c.font="1.8rem serif";c.fillText('🎁',w/2,h/2+28);
+  c.font="30px serif";c.fillText('🎁',w/2,h/2+28);
 }
 function load(){
   const [icon,title,text]=G[i];
@@ -765,12 +769,12 @@ function load(){
 }
 function scratch(e){
   if(!drawing||won)return;
-  const r=cv2.getBoundingClientRect(),x=(e.clientX-r.x)*cv2.width/r.width,y=(e.clientY-r.y)*cv2.height/r.height;
+  const r=cv2.getBoundingClientRect(),x=(e.clientX-r.left)*cv2.width/r.width,y=(e.clientY-r.top)*cv2.height/r.height;
   c.globalCompositeOperation='destination-out';
   c.beginPath();c.arc(x,y,20,0,6.28);c.fill();
-  if(++moves%8===0)check();
+  if(++moves%8===0)probe();
 }
-function check(){
+function probe(){
   const d=c.getImageData(0,0,cv2.width,cv2.height).data;let clear=0,n=0;
   for(let p=3;p<d.length;p+=64){n++;if(d[p]<128)clear++}
   if(clear/n>.45)reveal();
@@ -779,23 +783,29 @@ function reveal(){
   if(won)return;won=true;
   cv2.classList.add('gone');wrap.classList.add('won');
   const r=wrap.getBoundingClientRect();
-  confetti(r.x+r.width/2,r.y+r.height/2,90);
+  confetti(r.left+r.width/2,r.top+r.height/2,90);
   dots.children[i].className='ok';
   hint.textContent='';
   if(i<total-1){btn.textContent='পরের উপহার →';btn.hidden=false}
   else setTimeout(()=>{
     fin.textContent='এই উপহারগুলো তো ছোট জিনিস, আসল উপহার হলো তোমার মতো একটা বন্ধু পাওয়া 💛';
-    confetti(W/2,r.y,150);
+    confetti(W/2,r.top,150);
     for(let k=0;k<6;k++)setTimeout(()=>launch(undefined,undefined,k%2==0),k*250);
   },700);
 }
-cv2.addEventListener('pointerdown',e=>{drawing=true;cv2.setPointerCapture(e.pointerId);scratch(e)});
+cv2.addEventListener('pointerdown',e=>{drawing=true;try{cv2.setPointerCapture(e.pointerId)}catch(_){}scratch(e)});
 cv2.addEventListener('pointermove',scratch);
 cv2.addEventListener('pointerup',()=>drawing=false);
 cv2.addEventListener('pointercancel',()=>drawing=false);
 btn.onclick=()=>{i++;load()};
 addEventListener('resize',()=>{if(!won)paint()});
 load();
+}catch(err){
+  const m=document.createElement('p');
+  m.style.cssText='color:#ff8a8a;font-size:.85rem;padding:12px;word-break:break-word';
+  m.textContent='Gift error: '+err.message;
+  $('#gifts').before(m);
+}
 }
 </script>
 <script src="https://www.youtube.com/iframe_api" async></script>
